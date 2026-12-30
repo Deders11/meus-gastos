@@ -144,38 +144,103 @@
     </div>
 
     <!-- ABA: DASHBOARD -->
-    <section id="tab-dashboard" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <section id="tab-dashboard" class="tab-content space-y-4">
+      <!-- Linha 1: Comparativo Anual (Largura total) -->
       <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
-        <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-chart-column text-brand-500"></i> Fluxo do Mês
-        </h2>
-        <div class="h-60 flex items-center justify-center">
-          <canvas id="chartFluxo"></canvas>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-brand-500"></i>
+            Comparativo Anual (<span id="labelAnoDash">2027</span>): Entradas × Guardado × Saídas
+          </h2>
+          <div class="flex items-center gap-3 text-[11px] font-semibold">
+            <span class="text-emerald-600 dark:text-emerald-400">Ano Entradas: <strong id="anoEntradas" class="valor-sensivel">R$ 0,00</strong></span>
+            <span class="text-rose-600 dark:text-rose-400">Ano Saídas: <strong id="anoSaidas" class="valor-sensivel">R$ 0,00</strong></span>
+          </div>
+        </div>
+        <div class="h-64 w-full">
+          <canvas id="chartAnual"></canvas>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
-        <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-brand-500"></i> Saídas por Grupo
-        </h2>
-        <div class="h-60 flex items-center justify-center">
-          <canvas id="chartTipo"></canvas>
+      <!-- Linha 2: Entradas por Fonte + Fluxo do Mês + Taxa de Economia -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-hand-holding-dollar text-emerald-500"></i> Entradas por Fonte
+          </h2>
+          <div class="h-60 flex items-center justify-center">
+            <canvas id="chartEntradas"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-brand-500"></i> Fluxo do Mês
+          </h2>
+          <div class="h-60 flex items-center justify-center">
+            <canvas id="chartFluxo"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col justify-between gap-4 md:col-span-2 lg:col-span-1">
+          <h2 class="text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-gauge-high text-indigo-500"></i> Saúde Financeira do Mês
+          </h2>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-500 dark:text-slate-400">Comprometimento da Renda (Saídas)</span>
+                <span id="pctSaidas" class="font-bold text-rose-500">0%</span>
+              </div>
+              <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                <div id="barraSaidas" class="bg-rose-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-500 dark:text-slate-400">Taxa de Poupança / Invest.</span>
+                <span id="pctInvest" class="font-bold text-indigo-500">0%</span>
+              </div>
+              <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                <div id="barraInvest" class="bg-indigo-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/40 flex items-center justify-between text-xs">
+              <div>
+                <p class="text-emerald-700 dark:text-emerald-300 font-semibold"><i class="fa-solid fa-trophy mr-1 text-amber-500"></i>Desafio 1 a 200</p>
+                <p id="miniDesafioTexto" class="text-slate-600 dark:text-slate-300 mt-0.5">0 / 200 quadrados</p>
+              </div>
+              <span id="miniDesafioValor" class="font-bold text-sm text-emerald-600 dark:text-emerald-400 valor-sensivel">R$ 0,00</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Dica: mantenha as saídas abaixo de 70% e direcione parte das entradas para reservas.</p>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 md:col-span-2 lg:col-span-1">
-        <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-tags text-brand-500"></i> Saídas por Categoria
-        </h2>
-        <div class="h-60 flex items-center justify-center">
-          <canvas id="chartCategoria"></canvas>
+      <!-- Linha 3: Saídas por Grupo + Saídas por Categoria -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-rose-500"></i> Saídas por Grupo
+          </h2>
+          <div class="h-60 flex items-center justify-center">
+            <canvas id="chartTipo"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
+          <h2 class="text-sm font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-tags text-brand-500"></i> Saídas por Categoria
+          </h2>
+          <div class="h-60 flex items-center justify-center">
+            <canvas id="chartCategoria"></canvas>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ABA: NOVO LANÇAMENTO -->
     <section id="tab-novo" class="tab-content hidden space-y-4">
-      <!-- Bloco Leitor QR Code (aparece para Saídas) -->
       <div id="blocoQrCode" class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-sm font-bold flex items-center gap-2">
@@ -216,13 +281,11 @@
         </div>
       </div>
 
-      <!-- Formulário -->
       <form id="formLancamento" class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-700 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold flex items-center gap-2">
             <i class="fa-solid fa-file-invoice-dollar text-brand-500"></i> Novo Lançamento
           </h2>
-          <!-- Seletor Natureza -->
           <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl text-xs font-semibold">
             <button type="button" data-nat="Entrada" class="nat-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Entrada</button>
             <button type="button" data-nat="Investimento" class="nat-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Invest./Reserva</button>
@@ -258,7 +321,6 @@
           <input type="text" id="campoDescricao" placeholder="Ex.: Salário Eder, Aluguel, Mercado Angeloni, Parcela 1/12..." required class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
-        <!-- Itens Esmiuçados do Cupom -->
         <div id="blocoItensCupom" class="pt-2 border-t border-slate-200 dark:border-slate-700">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -323,7 +385,6 @@
           </div>
         </div>
 
-        <!-- Progresso -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
           <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/40">
             <p class="text-xs text-emerald-700 dark:text-emerald-300">Total Guardado</p>
@@ -343,7 +404,6 @@
           <div id="desafioBarra" class="bg-brand-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Grade 10 x 20 -->
         <div class="overflow-x-auto pb-2">
           <div id="gridDesafio" class="grid-desafio min-w-[340px]"></div>
         </div>
@@ -359,7 +419,6 @@
     const DESAFIO_KEY = 'meus_gastos_desafio_200_v1';
     const MULTI_KEY = 'meus_gastos_desafio_multi_v1';
 
-    // Mantém compatibilidade com lançamentos antigos (que não tinham campo "natureza")
     let lancamentos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').map(item => ({
       ...item,
       natureza: item.natureza || 'Saída'
@@ -370,11 +429,12 @@
 
     let ocultarValores = false;
     let html5QrCode = null;
+    let chartAnual = null;
+    let chartEntradas = null;
     let chartFluxo = null;
     let chartTipo = null;
     let chartCategoria = null;
 
-    // Configuração de Grupos e Categorias
     const CONFIG_CATEGORIAS = {
       'Entrada': {
         grupos: ['Renda Mensal', 'Renda Extra', 'Benefício'],
@@ -399,7 +459,6 @@
     const formatarMoeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const salvarDados = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(lancamentos));
 
-    // Toast
     function mostrarToast(mensagem, tipo = 'sucesso') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -423,14 +482,12 @@
       }, 3000);
     }
 
-    // Datas iniciais
     const hoje = new Date();
     const anoMesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
     const dataHojeStr = `${anoMesAtual}-${String(hoje.getDate()).padStart(2, '0')}`;
     document.getElementById('filtroMes').value = anoMesAtual;
     document.getElementById('campoData').value = dataHojeStr;
 
-    // Tema Escuro
     if (localStorage.getItem('tema_gastos') === 'dark') {
       document.documentElement.classList.add('dark');
       document.getElementById('iconTema').className = 'fa-solid fa-sun text-amber-400';
@@ -442,14 +499,12 @@
       atualizarGraficos();
     });
 
-    // Ocultar Valores
     document.getElementById('btnOcultarValores').addEventListener('click', () => {
       ocultarValores = !ocultarValores;
       document.getElementById('iconOlho').className = ocultarValores ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
       document.querySelectorAll('.valor-sensivel').forEach(el => el.classList.toggle('blur-valor', ocultarValores));
     });
 
-    // Seletor de Natureza no Formulário
     function aplicarNatureza(nat) {
       document.getElementById('campoNatureza').value = nat;
       document.querySelectorAll('.nat-btn').forEach(btn => {
@@ -459,33 +514,25 @@
                         : 'bg-rose-500 text-white shadow-sm';
         btn.className = `nat-btn px-3 py-1.5 rounded-lg transition ${ativo ? corAtiva : 'text-slate-600 dark:text-slate-300'}`;
       });
-
       const cfg = CONFIG_CATEGORIAS[nat];
       document.getElementById('campoTipo').innerHTML = cfg.grupos.map(g => `<option value="${g}">${g}</option>`).join('');
       document.getElementById('campoCategoria').innerHTML = cfg.categorias.map(c => `<option value="${c}">${c}</option>`).join('');
-
       const ehSaida = nat === 'Saída';
       document.getElementById('blocoQrCode').classList.toggle('hidden', !ehSaida);
       document.getElementById('blocoItensCupom').classList.toggle('hidden', !ehSaida);
     }
-
-    document.querySelectorAll('.nat-btn').forEach(btn => {
-      btn.addEventListener('click', () => aplicarNatureza(btn.dataset.nat));
-    });
+    document.querySelectorAll('.nat-btn').forEach(btn => btn.addEventListener('click', () => aplicarNatureza(btn.dataset.nat)));
     aplicarNatureza('Saída');
 
-    // Abas
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const alvo = btn.dataset.tab;
         document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
         document.getElementById(`tab-${alvo}`).classList.remove('hidden');
-
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap';
         });
         btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm whitespace-nowrap';
-
         if (alvo === 'dashboard') atualizarGraficos();
         if (alvo === 'historico') renderizarHistorico();
         if (alvo === 'desafio') renderizarDesafio();
@@ -512,21 +559,100 @@
       elSaldo.textContent = formatarMoeda(saldo);
       elSaldo.className = `text-lg sm:text-xl font-bold valor-sensivel ${saldo >= 0 ? 'text-sky-600 dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'} ${ocultarValores ? 'blur-valor' : ''}`;
 
+      // Saúde Financeira
+      const pctSaida = entradas > 0 ? Math.min(100, Math.round((saidas / entradas) * 100)) : 0;
+      const pctInv = entradas > 0 ? Math.min(100, Math.round((investido / entradas) * 100)) : 0;
+      document.getElementById('pctSaidas').textContent = `${pctSaida}%`;
+      document.getElementById('barraSaidas').style.width = `${pctSaida}%`;
+      document.getElementById('pctInvest').textContent = `${pctInv}%`;
+      document.getElementById('barraInvest').style.width = `${pctInv}%`;
+
       atualizarGraficos();
       renderizarHistorico();
     }
 
     function atualizarGraficos() {
+      const mesFiltro = document.getElementById('filtroMes').value;
+      const anoSel = mesFiltro ? mesFiltro.split('-')[0] : String(new Date().getFullYear());
+      document.getElementById('labelAnoDash').textContent = anoSel;
+
       const doMes = obterDoMes();
       const isDark = document.documentElement.classList.contains('dark');
       const corTexto = isDark ? '#e2e8f0' : '#334155';
+      const corGrade = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(148,163,184,0.25)';
+      const corVazio = isDark ? '#334155' : '#e2e8f0';
 
-      const entradas = doMes.filter(g => g.natureza === 'Entrada').reduce((s, g) => s + Number(g.valor), 0);
+      // 1. Gráfico Anual (Jan-Dez)
+      const mesesLabels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const entAno = Array(12).fill(0);
+      const invAno = Array(12).fill(0);
+      const saiAno = Array(12).fill(0);
+
+      lancamentos.forEach(g => {
+        if (!g.data || !g.data.startsWith(anoSel + '-')) return;
+        const mIdx = Number(g.data.split('-')[1]) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+        if (g.natureza === 'Entrada') entAno[mIdx] += Number(g.valor);
+        else if (g.natureza === 'Investimento') invAno[mIdx] += Number(g.valor);
+        else saiAno[mIdx] += Number(g.valor);
+      });
+
+      document.getElementById('anoEntradas').textContent = formatarMoeda(entAno.reduce((a, b) => a + b, 0));
+      document.getElementById('anoSaidas').textContent = formatarMoeda(saiAno.reduce((a, b) => a + b, 0));
+
+      if (chartAnual) chartAnual.destroy();
+      chartAnual = new Chart(document.getElementById('chartAnual'), {
+        type: 'bar',
+        data: {
+          labels: mesesLabels,
+          datasets: [
+            { label: 'Entradas', data: entAno, backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'Guardado', data: invAno, backgroundColor: '#6366f1', borderRadius: 4 },
+            { label: 'Saídas', data: saiAno, backgroundColor: '#f43f5e', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { color: corTexto } } },
+          scales: {
+            x: { ticks: { color: corTexto }, grid: { display: false } },
+            y: { ticks: { color: corTexto }, grid: { color: corGrade }, beginAtZero: true }
+          }
+        }
+      });
+
+      // 2. Entradas por Fonte
+      const entList = doMes.filter(g => g.natureza === 'Entrada');
+      const entMap = {};
+      entList.forEach(g => {
+        entMap[g.categoria] = (entMap[g.categoria] || 0) + Number(g.valor);
+      });
+      const temEnt = Object.keys(entMap).length > 0;
+      if (chartEntradas) chartEntradas.destroy();
+      chartEntradas = new Chart(document.getElementById('chartEntradas'), {
+        type: 'doughnut',
+        data: {
+          labels: temEnt ? Object.keys(entMap) : ['Sem entradas'],
+          datasets: [{
+            data: temEnt ? Object.values(entMap) : [1],
+            backgroundColor: temEnt ? ['#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899'] : [corVazio],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: corTexto } } }
+        }
+      });
+
+      // 3. Fluxo do Mês
+      const entradas = entList.reduce((s, g) => s + Number(g.valor), 0);
       const investido = doMes.filter(g => g.natureza === 'Investimento').reduce((s, g) => s + Number(g.valor), 0);
       const saidasList = doMes.filter(g => g.natureza === 'Saída');
       const saidas = saidasList.reduce((s, g) => s + Number(g.valor), 0);
 
-      // Gráfico Fluxo
       if (chartFluxo) chartFluxo.destroy();
       chartFluxo = new Chart(document.getElementById('chartFluxo'), {
         type: 'bar',
@@ -542,24 +668,28 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { x: { ticks: { color: corTexto } }, y: { ticks: { color: corTexto } } }
+          scales: {
+            x: { ticks: { color: corTexto }, grid: { display: false } },
+            y: { ticks: { color: corTexto }, grid: { color: corGrade }, beginAtZero: true }
+          }
         }
       });
 
-      // Gráfico Saídas por Grupo
+      // 4. Saídas por Grupo
       const gruposMap = {};
       saidasList.forEach(g => {
         const t = g.tipo === 'Fixo' ? 'Fixa' : g.tipo === 'Variável' ? 'Variável' : g.tipo;
         gruposMap[t] = (gruposMap[t] || 0) + Number(g.valor);
       });
+      const temSaiGrupo = Object.keys(gruposMap).length > 0;
       if (chartTipo) chartTipo.destroy();
       chartTipo = new Chart(document.getElementById('chartTipo'), {
         type: 'doughnut',
         data: {
-          labels: Object.keys(gruposMap).length ? Object.keys(gruposMap) : ['Sem saídas'],
+          labels: temSaiGrupo ? Object.keys(gruposMap) : ['Sem saídas'],
           datasets: [{
-            data: Object.values(gruposMap).length ? Object.values(gruposMap) : [1],
-            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#f43f5e'],
+            data: temSaiGrupo ? Object.values(gruposMap) : [1],
+            backgroundColor: temSaiGrupo ? ['#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#f43f5e'] : [corVazio],
             borderWidth: 0
           }]
         },
@@ -570,7 +700,7 @@
         }
       });
 
-      // Gráfico Saídas por Categoria
+      // 5. Saídas por Categoria
       const catMap = {};
       saidasList.forEach(g => {
         if (g.itens && g.itens.length > 0) {
@@ -582,7 +712,6 @@
           catMap[g.categoria] = (catMap[g.categoria] || 0) + Number(g.valor);
         }
       });
-
       if (chartCategoria) chartCategoria.destroy();
       chartCategoria = new Chart(document.getElementById('chartCategoria'), {
         type: 'bar',
@@ -591,7 +720,7 @@
           datasets: [{
             label: 'R$',
             data: Object.values(catMap).length ? Object.values(catMap) : [0],
-            backgroundColor: '#10b981',
+            backgroundColor: '#f43f5e',
             borderRadius: 6
           }]
         },
@@ -600,12 +729,14 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { x: { ticks: { color: corTexto } }, y: { ticks: { color: corTexto } } }
+          scales: {
+            x: { ticks: { color: corTexto }, grid: { color: corGrade }, beginAtZero: true },
+            y: { ticks: { color: corTexto }, grid: { display: false } }
+          }
         }
       });
     }
 
-    // Esmiuçamento de Itens no Cupom
     function adicionarLinhaItem() {
       const container = document.getElementById('listaItensForm');
       const div = document.createElement('div');
@@ -636,7 +767,6 @@
     }
     document.getElementById('btnAddItem').addEventListener('click', adicionarLinhaItem);
 
-    // Salvar Lançamento
     document.getElementById('formLancamento').addEventListener('submit', (e) => {
       e.preventDefault();
       const nat = document.getElementById('campoNatureza').value;
@@ -674,7 +804,6 @@
       mostrarToast(`${nat} salva com sucesso!`, 'sucesso');
     });
 
-    // Histórico
     function renderizarHistorico() {
       const container = document.getElementById('listaHistorico');
       const busca = document.getElementById('buscaHistorico').value.toLowerCase();
@@ -745,7 +874,6 @@
       mostrarToast('Lançamento excluído.', 'aviso');
     }
 
-    // Desafio 10 x 20 (1 a 200)
     document.getElementById('multiplicadorDesafio').value = String(multiplicador);
     document.getElementById('multiplicadorDesafio').addEventListener('change', (e) => {
       multiplicador = Number(e.target.value);
@@ -766,7 +894,7 @@
       grid.innerHTML = '';
 
       let somaGuardada = 0;
-      const metaTotal = 20100 * multiplicador; // soma de 1..200 = 20.100
+      const metaTotal = 20100 * multiplicador;
 
       for (let i = 1; i <= 200; i++) {
         const marcado = marcadosDesafio.has(i);
@@ -799,9 +927,12 @@
       document.getElementById('desafioMetaTotal').textContent = formatarMoeda(metaTotal);
       document.getElementById('desafioProgressoTexto').textContent = `${qtd} / 200 (${pct}%)`;
       document.getElementById('desafioBarra').style.width = `${pct}%`;
+
+      // Atualiza mini card no Dashboard
+      document.getElementById('miniDesafioTexto').textContent = `${qtd} / 200 quadrados (${pct}%)`;
+      document.getElementById('miniDesafioValor').textContent = formatarMoeda(somaGuardada);
     }
 
-    // Exportar CSV
     document.getElementById('btnExportarCsv').addEventListener('click', () => {
       const doMes = obterDoMes();
       let csv = 'Data;Natureza;Grupo;Categoria;Descricao;Valor;Chave_NFCe;Itens\n';
@@ -819,7 +950,6 @@
       mostrarToast('Arquivo CSV exportado!', 'sucesso');
     });
 
-    // Leitura QR Code
     function processarTextoQr(texto) {
       document.getElementById('campoUrlNfce').value = texto;
       const matchChave = texto.match(/\d{44}/);
@@ -881,12 +1011,10 @@
     }
     document.getElementById('btnPararCamera').addEventListener('click', pararCamera);
 
-    // Filtros
     document.getElementById('filtroMes').addEventListener('change', atualizarResumo);
     document.getElementById('buscaHistorico').addEventListener('input', renderizarHistorico);
     document.getElementById('filtroNatHist').addEventListener('change', renderizarHistorico);
 
-    // Inicialização
     atualizarResumo();
     renderizarDesafio();
   </script>
